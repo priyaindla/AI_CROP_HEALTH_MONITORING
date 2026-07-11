@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FieldScan — AI Crop Health Monitoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="28" height="28">
+          <path d="M20 4C11 4 5 12 5 22c0 6 4 11 8 13-1-6 1-12 5-16 2 6 1 12-2 16 3 1 6 1 9 0-3-4-4-10-2-16 4 4 6 10 5 16 4-2 8-7 8-13C36 12 29 4 20 4Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">FieldScan</span>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#scan">Scan a Leaf</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#history">Recent Scans</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">AI-Based Crop Health Monitoring</p>
+      <h1>Read the field <em>before</em> the field reads you trouble.</h1>
+      <p class="hero-sub">
+        Upload a photo of any crop leaf. FieldScan's vision model checks it against known
+        disease, pest, and nutrient-stress patterns and hands back a plain-language
+        diagnosis with treatment steps — in seconds, from any phone in the field.
+      </p>
+      <div class="hero-actions">
+        <a href="#scan" class="btn btn-primary">Scan a leaf now</a>
+        <a href="#how-it-works" class="btn btn-ghost">See how it works</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>Crops covered</dt><dd>Tomato · Potato · Corn · Apple · Grape</dd></div>
+        <div><dt>Avg. response</dt><dd>&lt; 3 sec</dd></div>
+        <div><dt>Access</dt><dd>Any browser, any device</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="leaf-hud">
+        <svg class="leaf-outline" viewBox="0 0 220 260">
+          <path d="M110 10C60 10 20 55 20 120c0 55 35 100 70 120-6-45 6-95 20-125 15 30 24 80 15 125 35-20 75-65 75-120C200 55 160 10 110 10Z"/>
+        </svg>
+        <div class="scan-line"></div>
+        <div class="hud-readout">
+          <span class="hud-label">VEGETATION INDEX</span>
+          <span class="hud-value">87.3</span>
+        </div>
+        <div class="hud-dot d1"></div>
+        <div class="hud-dot d2"></div>
+        <div class="hud-dot d3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCAN / UPLOAD -->
+  <section id="scan" class="scan-section wrap">
+    <div class="section-head">
+      <p class="eyebrow">Step 1</p>
+      <h2>Upload a leaf photo</h2>
+      <p class="section-sub">Best results: single leaf, natural daylight, plain background, both sides if symptoms show.</p>
+    </div>
+
+    <div class="scan-panel">
+      <form id="scan-form" class="upload-form">
+        <label for="crop-type" class="field-label">Crop type <span class="optional">(optional, helps accuracy)</span></label>
+        <select id="crop-type" name="crop_type">
+          <option value="unspecified">Not sure / mixed field</option>
+          <option value="Tomato">Tomato</option>
+          <option value="Potato">Potato</option>
+          <option value="Corn">Corn (Maize)</option>
+          <option value="Apple">Apple</option>
+          <option value="Grape">Grape</option>
+        </select>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a leaf image">
+          <input type="file" id="file-input" name="image" accept="image/png, image/jpeg, image/webp" hidden />
+          <div id="dropzone-empty" class="dropzone-empty">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M12 16V4M12 4l-4 4M12 4l4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p><strong>Drag a leaf photo here</strong> or click to browse</p>
+            <p class="dropzone-hint">JPG, PNG, or WEBP — up to 8MB</p>
+          </div>
+          <img id="preview-img" class="preview-img" alt="" hidden />
+        </div>
+
+        <button type="submit" id="analyze-btn" class="btn btn-primary btn-full" disabled>
+          Analyze leaf
+        </button>
+      </form>
+
+      <div id="result-panel" class="result-panel" hidden>
+        <div class="result-header">
+          <h3 id="result-title">—</h3>
+          <span id="severity-badge" class="badge">—</span>
+        </div>
+
+        <div class="result-grid">
+          <div class="confidence-block">
+            <span class="mono-label">CONFIDENCE</span>
+            <div class="confidence-bar"><div id="confidence-fill" class="confidence-fill"></div></div>
+            <span id="confidence-value" class="mono-value">0%</span>
+          </div>
+          <div class="signals-block">
+            <span class="mono-label">LEAF COLOR SIGNAL</span>
+            <ul id="signals-list" class="signals-list"></ul>
+          </div>
+        </div>
+
+        <div class="result-details">
+          <div>
+            <h4>Likely cause</h4>
+            <p id="result-cause">—</p>
+          </div>
+          <div>
+            <h4>Recommended treatment</h4>
+            <p id="result-treatment">—</p>
+          </div>
+          <div>
+            <h4>Prevention</h4>
+            <ul id="result-prevention"></ul>
+          </div>
+        </div>
+        <p id="mode-note" class="mode-note"></p>
+      </div>
+
+      <div id="loading-state" class="loading-state" hidden>
+        <div class="pulse-leaf"></div>
+        <p>Scanning leaf tissue…</p>
+      </div>
+
+      <div id="error-state" class="error-state" role="alert" hidden></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="how-section wrap">
+    <div class="section-head">
+      <p class="eyebrow">Under the hood</p>
+      <h2>From leaf to diagnosis</h2>
+    </div>
+    <div class="how-grid">
+      <article class="how-card">
+        <span class="how-index">Capture</span>
+        <h3>Image upload</h3>
+        <p>The web app accepts a leaf photo from any device and validates size, format, and quality before sending it on.</p>
+      </article>
+      <article class="how-card">
+        <span class="how-index">Process</span>
+        <h3>CNN classification</h3>
+        <p>A MobileNetV2-based convolutional network, fine-tuned on labeled leaf imagery, scores the photo against known disease classes.</p>
+      </article>
+      <article class="how-card">
+        <span class="how-index">Explain</span>
+        <h3>Color-signal cross-check</h3>
+        <p>A secondary heuristic reads green/yellow/necrotic tissue ratios, giving an interpretable second opinion alongside the model's confidence.</p>
+      </article>
+      <article class="how-card">
+        <span class="how-index">Advise</span>
+        <h3>Actionable guidance</h3>
+        <p>Results are matched to a curated knowledge base of causes, treatments, and prevention steps — no jargon, just next actions.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="history" class="history-section wrap">
+    <div class="section-head">
+      <p class="eyebrow">Log</p>
+      <h2>Recent scans</h2>
+    </div>
+    <div id="history-list" class="history-list">
+      <p class="history-empty">No scans yet — analyzed leaves will appear here.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>FieldScan — AI-Based Crop Health Monitoring System</span>
+    <span class="footer-note">Python · Flask · TensorFlow · Full-stack demo project</span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

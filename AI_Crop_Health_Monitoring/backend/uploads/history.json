@@ -1,0 +1,42 @@
+[
+  {
+    "id": "8d585a0a98ce42e29a75d2e0e8a6443e.webp",
+    "timestamp": "2026-07-10T09:48:21.089077Z",
+    "predicted_class": "Mild Stress Detected",
+    "confidence": 73.96,
+    "image_url": "/uploads/8d585a0a98ce42e29a75d2e0e8a6443e.webp",
+    "severity": "mild"
+  },
+  {
+    "id": "daddbd4161f54591aea267c5dc39168e.webp",
+    "timestamp": "2026-07-10T09:05:23.843590Z",
+    "predicted_class": "Mild Stress Detected",
+    "confidence": 73.96,
+    "image_url": "/uploads/daddbd4161f54591aea267c5dc39168e.webp",
+    "severity": "mild"
+  },
+  {
+    "id": "ec8020bcd5374f23aaa6aa6f9bcef2b1.webp",
+    "timestamp": "2026-07-10T06:57:45.388275Z",
+    "predicted_class": "Mild Stress Detected",
+    "confidence": 73.96,
+    "image_url": "/uploads/ec8020bcd5374f23aaa6aa6f9bcef2b1.webp",
+    "severity": "mild"
+  },
+  {
+    "id": "d2f10ed6ca0a413b915c5ea1b2b79d47.webp",
+    "timestamp": "2026-07-10T06:54:04.750112Z",
+    "predicted_class": "Mild Stress Detected",
+    "confidence": 73.96,
+    "image_url": "/uploads/d2f10ed6ca0a413b915c5ea1b2b79d47.webp",
+    "severity": "mild"
+  },
+  {
+    "id": "6ade082b51494c369585f541abb838c3.webp",
+    "timestamp": "2026-07-10T06:50:13.524515Z",
+    "predicted_class": "Severe Stress / Likely Disease",
+    "confidence": 0.0,
+    "image_url": "/uploads/6ade082b51494c369585f541abb838c3.webp",
+    "severity": "severe"
+  }
+]
